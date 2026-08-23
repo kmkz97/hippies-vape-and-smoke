@@ -1,65 +1,138 @@
-import Image from "next/image";
+import Link from "next/link";
+import { categories, hours, perks, site } from "@/lib/site";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      <section className="border-b border-line">
+        <div className="site-shell py-16 md:py-24">
+          <p className="eyebrow reveal">Waco · 21 and over</p>
+          <h1 className="font-display reveal reveal-delay-1 mt-5 max-w-3xl text-5xl leading-[1.05] text-cream sm:text-6xl md:text-7xl">
+            Hippies
+            <span className="mt-2 block text-2xl tracking-[0.14em] text-sand uppercase sm:text-3xl">
+              Vape and Smoke
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="reveal reveal-delay-2 mt-6 max-w-xl text-base text-sand md:text-lg">
+            A neighborhood shop on Lake Air Drive. Vapes, juice, devices, and
+            smoke-shop staples — same store locals knew as Hippo&apos;s, new name
+            on the door.
           </p>
+          <div className="reveal reveal-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={`tel:${site.phone.raw}`} className="btn btn-primary">
+              Call {site.phone.display}
+            </a>
+            <Link href="/visit" className="btn btn-ghost">
+              Hours & directions
+            </Link>
+          </div>
+          <dl className="reveal reveal-delay-3 mt-12 grid max-w-2xl gap-6 border-t border-line pt-7 sm:grid-cols-3">
+            <div>
+              <dt className="text-[0.7rem] font-bold tracking-[0.16em] text-amber uppercase">
+                Address
+              </dt>
+              <dd className="mt-1 text-sm text-cream">{site.address.full}</dd>
+            </div>
+            <div>
+              <dt className="text-[0.7rem] font-bold tracking-[0.16em] text-amber uppercase">
+                Google
+              </dt>
+              <dd className="mt-1 text-sm text-cream">
+                {site.rating.score} from {site.rating.count} reviews
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[0.7rem] font-bold tracking-[0.16em] text-amber uppercase">
+                Today
+              </dt>
+              <dd className="mt-1 text-sm text-cream">Open most nights till 10</dd>
+            </div>
+          </dl>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="site-shell py-16 md:py-20">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">On the shelves</p>
+            <h2 className="font-display mt-3 text-3xl text-cream md:text-4xl">
+              What we keep in stock
+            </h2>
+          </div>
+          <Link href="/shop" className="text-sm font-semibold text-sand hover:text-cream">
+            See the shop →
+          </Link>
         </div>
-      </main>
-    </div>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((item) => (
+            <li key={item.title} className="card p-6">
+              <h3 className="font-display text-2xl text-cream">{item.title}</h3>
+              <p className="mt-2 text-sm text-sand">{item.copy}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-y border-line bg-moss/40">
+        <div className="site-shell grid gap-10 py-16 md:grid-cols-2 md:py-20">
+          <div>
+            <p className="eyebrow">How to shop</p>
+            <h2 className="font-display mt-3 text-3xl text-cream md:text-4xl">
+              Walk in, call ahead, or grab curbside
+            </h2>
+            <p className="mt-4 text-sand">
+              Most people just come in. If you already know what you want, call
+              and we can have it ready. Parking is free on the lot.
+            </p>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {perks.map((item) => (
+              <li key={item.title} className="border-t border-amber pt-4">
+                <h3 className="font-medium text-cream">{item.title}</h3>
+                <p className="mt-1 text-sm text-sand">{item.copy}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="site-shell grid gap-8 py-16 md:grid-cols-[0.9fr_1.1fr] md:items-start md:py-20">
+        <div>
+          <p className="eyebrow">Find us</p>
+          <h2 className="font-display mt-3 text-3xl text-cream md:text-4xl">
+            935 Lake Air Drive
+          </h2>
+          <p className="mt-4 text-sand">
+            West Waco, easy off Valley Mills. Same building you already know if
+            you shopped here as Hippo&apos;s.
+          </p>
+          <ul className="mt-6 space-y-2 text-sm text-cream">
+            {hours.map((item) => (
+              <li key={item.day} className="flex justify-between gap-4 border-b border-line py-2">
+                <span className="text-sand">{item.day}</span>
+                <span>{item.time}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link href="/visit" className="btn btn-primary">
+              Visit the shop
+            </Link>
+            <a href={site.maps.directions} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              Open in Maps
+            </a>
+          </div>
+        </div>
+        <div className="card overflow-hidden">
+          <iframe
+            title="Map of Hippies Vape and Smoke"
+            src={site.maps.embed}
+            className="h-80 w-full border-0 md:h-[28rem]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </section>
+    </>
   );
 }

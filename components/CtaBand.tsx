@@ -1,9 +1,13 @@
+import { Logo } from "@/components/Logo";
 import { site } from "@/lib/site";
 
 export function CtaBand() {
   return (
     <section className="site-shell pb-16 md:pb-24">
       <div className="card px-6 py-10 text-center md:px-12 md:py-14">
+        <div className="mx-auto mb-6 flex justify-center">
+          <Logo variant="full" size={140} />
+        </div>
         <p className="eyebrow">Lake Air Drive</p>
         <h2 className="font-display mt-4 text-3xl text-cream md:text-4xl">
           Come by the shop.

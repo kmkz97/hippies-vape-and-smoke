@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Wordmark } from "@/components/Wordmark";
+import { Logo } from "@/components/Logo";
 import { navLinks, site } from "@/lib/site";
 
 export function Header() {
@@ -36,9 +36,9 @@ export function Header() {
         </div>
       </div>
 
-      <div className="site-shell flex h-[4.35rem] items-center justify-between">
-        <Link href="/" aria-label={`${site.name} home`}>
-          <Wordmark size="md" />
+      <div className="site-shell flex h-[4.75rem] items-center justify-between md:h-[5.25rem]">
+        <Link href="/" aria-label={`${site.name} home`} className="flex items-center">
+          <Logo size={72} priority />
         </Link>
 
         <nav className="hidden items-center gap-6 lg:gap-8 md:flex" aria-label="Primary">

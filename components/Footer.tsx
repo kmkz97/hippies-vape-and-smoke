@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/Wordmark";
+import { Logo } from "@/components/Logo";
 import { hours, navLinks, site } from "@/lib/site";
 
 export function Footer() {
@@ -7,8 +7,8 @@ export function Footer() {
     <footer className="mt-auto border-t border-line bg-forest-deep/85">
       <div className="site-shell grid gap-10 py-14 md:grid-cols-[1.3fr_0.8fr_1fr]">
         <div>
-          <Link href="/" aria-label={`${site.name} home`}>
-            <Wordmark size="lg" />
+          <Link href="/" aria-label={`${site.name} home`} className="inline-block">
+            <Logo variant="full" size={168} />
           </Link>
           <p className="mt-4 max-w-sm text-sm text-sand">{site.tagline}</p>
           <p className="mt-3 max-w-sm text-sm text-sand/80">

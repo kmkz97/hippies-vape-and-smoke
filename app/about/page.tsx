@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
@@ -40,7 +41,17 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <aside className="card h-fit p-6 md:p-8">
+          <aside className="h-fit space-y-4">
+            <div className="card overflow-hidden bg-black p-5">
+              <Image
+                src="/logo-full-dark.jpg"
+                alt={site.name}
+                width={640}
+                height={640}
+                className="mx-auto h-auto w-full max-w-[280px]"
+              />
+            </div>
+            <div className="card p-6 md:p-8">
             <p className="eyebrow">At a glance</p>
             <dl className="mt-6 space-y-5">
               {[
@@ -56,6 +67,7 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
+            </div>
           </aside>
         </div>
 

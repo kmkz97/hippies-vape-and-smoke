@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Logo } from "@/components/Logo";
 
 const KEY = "hippies-age-ok";
 
@@ -20,6 +21,9 @@ export function AgeGate() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/92 p-6 backdrop-blur-md">
       <div className="card w-full max-w-md p-8 text-center">
+        <div className="mb-6 flex justify-center">
+          <Logo size={72} />
+        </div>
         <p className="eyebrow">Age check</p>
         <h2 className="font-display mt-4 text-3xl text-cream">Are you 21 or older?</h2>
         <p className="mt-3 text-sm text-sand">

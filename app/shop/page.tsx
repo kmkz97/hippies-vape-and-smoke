@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
+import { SmokeField } from "@/components/SmokeField";
 import { categories, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function ShopPage() {
       <section className="site-shell pb-12">
         <ul className="grid gap-4 md:grid-cols-2">
           {categories.map((item) => (
-            <li key={item.title} className="card p-6 md:p-8">
+            <li key={item.title} className={`card card-glow card-${item.tone} p-6 md:p-8`}>
               <h2 className="font-display text-2xl text-cream md:text-3xl">{item.title}</h2>
               <p className="mt-3 text-sand">{item.copy}</p>
             </li>
@@ -29,8 +30,9 @@ export default function ShopPage() {
         </ul>
       </section>
 
-      <section className="border-y border-line bg-moss/35">
-        <div className="site-shell grid gap-10 py-14 md:grid-cols-2">
+      <section className="relative isolate overflow-hidden border-y border-line">
+        <SmokeField tone="band" />
+        <div className="site-shell relative z-10 grid gap-10 py-14 md:grid-cols-2">
           <div>
             <p className="eyebrow">Ways to buy</p>
             <h2 className="font-display mt-3 text-3xl text-cream">
@@ -42,16 +44,16 @@ export default function ShopPage() {
             </p>
           </div>
           <ul className="space-y-4 text-cream">
-            <li className="border-l-2 border-amber pl-4">
+            <li className="border-l-2 border-lime pl-4">
               In-store shopping — browse, ask, leave with it
             </li>
-            <li className="border-l-2 border-amber pl-4">
+            <li className="border-l-2 border-mango pl-4">
               Curbside pickup — call when you are in the lot
             </li>
-            <li className="border-l-2 border-amber pl-4">
+            <li className="border-l-2 border-pink pl-4">
               Local delivery — ask what we can run the same day
             </li>
-            <li className="border-l-2 border-amber pl-4">
+            <li className="border-l-2 border-violet pl-4">
               Cards, debit, and tap-to-pay at the counter
             </li>
           </ul>

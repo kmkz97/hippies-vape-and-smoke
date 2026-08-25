@@ -19,7 +19,7 @@ export function AgeGate() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/92 p-6 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-deep/92 p-6 backdrop-blur-md">
       <div className="card w-full max-w-md p-8 text-center">
         <div className="mb-6 flex justify-center">
           <Logo size={72} />

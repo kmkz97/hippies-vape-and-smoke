@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { SmokeField } from "@/components/SmokeField";
 import { hours, navLinks, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-line bg-forest-deep/85">
-      <div className="site-shell grid gap-10 py-14 md:grid-cols-[1.3fr_0.8fr_1fr]">
+    <footer className="relative isolate mt-auto overflow-hidden border-t border-line bg-ink-deep/90">
+      <SmokeField tone="band" />
+      <div className="site-shell relative z-10 grid gap-10 py-14 md:grid-cols-[1.3fr_0.8fr_1fr]">
         <div>
           <Link href="/" aria-label={`${site.name} home`} className="inline-block">
             <Logo variant="full" size={168} />

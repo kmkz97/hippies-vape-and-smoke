@@ -26,8 +26,9 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,var(--forest-deep)_84%,transparent)] backdrop-blur-md">
-      <div className="hidden border-b border-line bg-forest-deep/70 text-sand md:block">
+    <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,var(--ink-deep)_84%,transparent)] backdrop-blur-md">
+      <div className="rainbow-bar" />
+      <div className="hidden border-b border-line bg-ink-deep/70 text-sand md:block">
         <div className="site-shell flex items-center justify-between py-2 text-xs tracking-wide">
           <p>21+ · Lake Air Drive, Waco</p>
           <a href={`tel:${site.phone.raw}`} className="hover:text-cream">
@@ -84,7 +85,7 @@ export function Header() {
       </div>
 
       {open ? (
-        <div id="mobile-nav" className="mobile-panel border-t border-line bg-forest-deep md:hidden">
+        <div id="mobile-nav" className="mobile-panel border-t border-line bg-ink-deep md:hidden">
           <nav className="site-shell flex flex-col py-4" aria-label="Mobile">
             {navLinks.map((link) => (
               <Link

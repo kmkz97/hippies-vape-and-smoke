@@ -53,28 +53,34 @@ export const categories = [
   {
     title: "Disposables",
     copy: "Ready-to-go vapes for people who want something simple that works.",
+    tone: "lime",
   },
   {
     title: "Devices & pods",
     copy: "Starter kits and everyday setups if you would rather refill than toss.",
+    tone: "mango",
   },
   {
     title: "E-liquid",
     copy: "A rotating wall of juices — ask what is moving this week and we will point you.",
+    tone: "pink",
   },
   {
     title: "Smoke shop",
     copy: "Glass, papers, wraps, and the usual counter staples of a neighborhood smoke shop.",
+    tone: "violet",
   },
   {
     title: "Accessories",
     copy: "Coils, batteries, chargers, and the small parts that keep a device alive.",
+    tone: "lime",
   },
   {
     title: "Ask the counter",
     copy: "Not sure what you need? That is most of the job. Walk in and we will sort it.",
+    tone: "mango",
   },
-];
+] as const;
 
 export const perks = [
   {

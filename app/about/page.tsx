@@ -85,8 +85,11 @@ export default function AboutPage() {
               title: "21 and over",
               copy: "Tobacco and vape products only. Bring ID. We will ask for it.",
             },
-          ].map((item) => (
-            <article key={item.title} className="border-t border-amber pt-5">
+          ].map((item, index) => (
+            <article
+              key={item.title}
+              className={`border-t pt-5 ${["border-lime", "border-pink", "border-violet"][index]}`}
+            >
               <h2 className="font-display text-2xl text-cream">{item.title}</h2>
               <p className="mt-3 text-sm text-sand md:text-base">{item.copy}</p>
             </article>
